@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REXO App Hub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0e15;color:#fff;font-family:Arial,sans-serif;padding:22px}
+main{max-width:520px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;margin:12px 0 35px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:bold}
+.logo{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#8b5cf6,#2563eb);font-size:23px}
+.badge{color:#a78bfa;background:#a78bfa15;padding:9px 13px;border-radius:30px;font-size:11px}
+h1{font-size:32px;margin:0 0 10px}
+.sub{color:#929aab;line-height:1.5}
+.search{width:100%;padding:16px 18px;margin:22px 0;background:#171c27;border:1px solid #292f3d;border-radius:17px;color:white;font-size:15px}
+.filters{display:flex;gap:9px;overflow:auto;margin-bottom:25px}
+.filter{border:0;border-radius:30px;padding:11px 17px;background:#1b202c;color:#aab1c0}
+.filter.active{background:#8b5cf6;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.card{text-decoration:none;color:white;padding:22px 12px;background:linear-gradient(145deg,#1b2230,#121721);border:1px solid #ffffff0c;border-radius:23px;text-align:center;transition:.25s}
+.card:hover{transform:translateY(-6px);border-color:#8b5cf6;box-shadow:0 12px 35px #8b5cf622}
+.icon{width:68px;height:68px;margin:auto;display:grid;place-items:center;background:#ffffff09;border-radius:21px}
+.icon img{width:43px;height:43px;object-fit:contain}
+h3{font-size:16px;margin:17px 0 7px}
+.desc{font-size:12px;color:#8993a6}
+.section{font-size:12px;color:#929bad;margin:25px 0 14px}
+.empty{display:none;color:#929bad;text-align:center;padding:30px}
+footer{text-align:center;color:#697386;font-size:12px;margin:35px 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><div class="logo">R</div> REXO HUB</div>
+<div class="badge">✦ PREMIUM UI</div>
+</header>
+
+<h1>Discover apps.</h1>
+<div class="sub">Your favourite apps, all in one place.</div>
+
+<input class="search" id="search" placeholder="🔍 Search apps..." oninput="filterApps()">
+
+<div class="filters">
+<button class="filter active" onclick="setCategory('All',this)">All</button>
+<button class="filter" onclick="setCategory('Social',this)">Social</button>
+<button class="filter" onclick="setCategory('Video',this)">Video</button>
+<button class="filter" onclick="setCategory('Chat',this)">Chat</button>
+</div>
+
+<div class="section">EXPLORE APPS</div>
+<div class="grid" id="grid">
+
+<a class="card" data-name="WhatsApp" data-category="Chat" href="https://www.whatsapp.com/" target="_blank" rel="noopener">
+<div class="icon"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp"></div>
+<h3>WhatsApp</h3><div class="desc">Chat & Connect</div></a>
+
+<a class="card" data-name="Telegram" data-category="Chat" href="https://telegram.org/" target="_blank" rel="noopener">
+<div class="icon"><img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram"></div>
+<h3>Telegram</h3><div class="desc">Message & Share</div></a>
+
+<a class="card" data-name="Instagram" data-category="Social" href="https://www.instagram.com/" target="_blank" rel="noopener">
+<div class="icon"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram"></div>
+<h3>Instagram</h3><div class="desc">Create & Explore</div></a>
+
+<a class="card" data-name="Signal" data-category="Chat" href="https://signal.org/" target="_blank" rel="noopener">
+<div class="icon"><img src="https://cdn.simpleicons.org/signal/3A76F0" alt="Signal"></div>
+<h3>Signal</h3><div class="desc">Private messaging</div></a>
+
+<a class="card" data-name="YouTube" data-category="Video" href="https://youtube.com/" target="_blank" rel="noopener">
+<div class="icon"><img src="https://cdn.simpleicons.org/youtube/FF0033" alt="YouTube"></div>
+<h3>YouTube</h3><div class="desc">Watch & Discover</div></a>
+
+<a class="card" data-name="Snapchat" data-category="Social" href="https://snapchat.com/" target="_blank" rel="noopener">
+<div class="icon"><img src="https://cdn.simpleicons.org/snapchat/FFFC00" alt="Snapchat"></div>
+<h3>Snapchat</h3><div class="desc">Snaps & Stories</div></a>
+
+<a class="card" data-name="Discord" data-category="Chat" href="https://discord.com/" target="_blank" rel="noopener">
+<div class="icon"><img src="https://cdn.simpleicons.org/discord/5865F2" alt="Discord"></div>
+<h3>Discord</h3><div class="desc">Talk & Community</div></a>
+
+<a class="card" data-name="Facebook" data-category="Social" href="https://facebook.com/" target="_blank" rel="noopener">
+<div class="icon"><img src="https://cdn.simpleicons.org/facebook/0866FF" alt="Facebook"></div>
+<h3>Facebook</h3><div class="desc">Connect with people</div></a>
+
+</div>
+
+<div class="empty" id="empty">No apps found.</div>
+<footer>REXO HUB • Simple • Fast • Secure<br><br>Opens official app websites.</footer>
+</main>
+
+<script>
+let category="All";
+function setCategory(c,btn){
+category=c;
+document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+btn.classList.add("active");
+filterApps();
+}
+function filterApps(){
+let query=document.getElementById("search").value.toLowerCase();
+let cards=document.querySelectorAll(".card");
+let shown=0;
+cards.forEach(card=>{
+let name=card.dataset.name.toLowerCase();
+let cat=card.dataset.category;
+let match=name.includes(query)&&(category==="All"||category===cat);
+card.style.display=match?"block":"none";
+if(match)shown++;
+});
+document.getElementById("empty").style.display=shown?"none":"block";
+}
+</script>
+</body>
+</html>
